@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>IF - GIDEN GAMING - Téléchargement Direct</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial; color:white; background:#020a18; text-align:center; padding-top:155px;
+  background-image: radial-gradient(circle at 20% 20%, rgba(0,255,255,0.2) 0%, transparent 40%), radial-gradient(circle at 80% 30%, rgba(0,100,255,0.3) 0%, transparent 45%);
+  background-attachment:fixed;
+}
+.header-fixe { position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(2,10,24,0.97); border-bottom:2px solid #00ffff; padding:5px 10px; box-shadow:0 0 25px rgba(0,255,255,0.4); }
+.logo-if { font-size:62px; font-weight:900; line-height:1; margin:0; color:transparent; -webkit-text-stroke:2.5px #00ffff; text-shadow:0 0 12px #00ffff, 0 0 30px #0099ff; letter-spacing:12px; }
+.slogan { letter-spacing:5px; font-size:11px; color:#aaffff; margin:0 0 4px 0; font-weight:bold; }
+.topbar { display:flex; justify-content:center; gap:15px; padding-bottom:5px; }
+.topbar a { color:#00ffff; text-decoration:none; font-weight:bold; font-size:12px; }
+.boite { background:rgba(5,20,40,0.9); margin:15px; border-radius:18px; overflow:hidden; border:1px solid #00ffff; box-shadow:0 0 20px rgba(0,255,255,0.2); text-align:left; }
+.boite img { width:100%; height:190px; object-fit:cover; }
+.contenu { padding:15px; }
+.badge { background:#ff0000; padding:5px 10px; border-radius:20px; font-size:11px; font-weight:bold; }
+.badge2 { background:#00aa00; padding:5px 10px; border-radius:20px; font-size:11px; }
+.info { background:#02101f; padding:12px; border-radius:10px; margin:10px 0; font-size:13px; line-height:1.8; }
+.btn { display:block; background:#00ffff; color:#001a1a; text-align:center; padding:15px; text-decoration:none; font-weight:900; border-radius:12px; font-size:17px; margin:8px 0; box-shadow:0 0 15px #00ffff; }
+.btn2 { background:#ffcc00; box-shadow:0 0 15px #ffcc00; }
+.btn3 { background:#00ff00; box-shadow:0 0 15px #00ff00; }
+input { padding:13px; width:92%; max-width:300px; border-radius:10px; border:1px solid #00ffff; background:#020a18; color:white; margin:6px; }
+.cache { display:none; }
+</style>
+</head>
+<body>
+
+<div class="header-fixe">
+<h1 class="logo-if">IF</h1>
+<p class="slogan">IMAGINE • INNOVATE • INQUIRE</p>
+<div class="topbar"><a href="#">🏠 ACCUEIL</a><a href="#">🎮 JEUX</a><a href="#" onclick="ouvrirAdmin()">🔐 ADMIN</a></div>
+</div>
+
+<p style="color:#88ccff;">Bienvenue sur Informatique Plus<br>Télécharge tes jeux DIRECT sur Mediafire !</p>
+
+<!-- JEU 1 : eFootball -->
+<div class="boite">
+<img src="https://via.placeholder.com/600x300/00AA00/FFFFFF?text=eFootball+2026" alt="eFootball">
+<div class="contenu">
+<span class="badge">🔥 EXCLUSIF</span> <span class="badge2">MEDIAFIRE</span>
+<h2>eFootball 2026 - Version ISO</h2>
+<p>⭐ 4.9 | 📥 125K Téléchargements</p>
+<div class="info">🎮 eFootball 2026<br>💾 Taille : 3.5 GB<br>🧠 RAM : 4GB Minimum<br>🌐 Offline + Online</div>
+<a id="btn-efootball" href="#" target="_blank" class="btn">📥 TÉLÉCHARGER SUR MEDIAFIRE</a>
+<a href="#" class="btn btn2">▶️ VOIR GAMEPLAY</a>
+</div>
+</div>
+
+<!-- JEU 2 : GTA V -->
+<div class="boite">
+<img src="https://via.placeholder.com/600x300/FF0000/FFFFFF?text=GTA+V+PORT+3GB" alt="GTA V">
+<div class="contenu">
+<span class="badge">🔥 POPULAIRE</span>
+<h2>GTA V Port 3GB - Lite Android</h2>
+<div class="info">🎮 GTA V Port Lite<br>💾 Taille : 3GB<br>🧠 RAM : 4GB Minimum</div>
+<a id="btn-gta" href="#" target="_blank" class="btn">📥 TÉLÉCHARGER GTA V 3GB</a>
+</div>
+</div>
+
+<!-- JEU 3 : FIFA -->
+<div class="boite">
+<img src="https://via.placeholder.com/600x300/0088FF/FFFFFF?text=FIFA+26+MOBILE" alt="FIFA">
+<div class="contenu">
+<span class="badge">NOUVEAU</span>
+<h2>FIFA 26 Mobile - 1.5GB</h2>
+<div class="info">🎮 FIFA 26<br>💾 Taille : 1.5GB<br>🧠 RAM : 3GB Minimum</div>
+<a id="btn-fifa" href="#" target="_blank" class="btn btn3">📥 TÉLÉCHARGER FIFA 26</a>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="loginAdmin" class="boite cache" style="border-color:#ff4444; text-align:center;">
+<h2>🔐 CONNEXION ADMIN</h2>
+<input type="password" id="passAdmin" placeholder="Mot de passe Admin">
+<br><button onclick="connexionAdmin()" style="background:#ff4444; color:white; border:none; padding:14px; border-radius:10px; font-weight:bold; width:92%; max-width:300px;">ENTRER 👑</button>
+<p id="msgLogin" style="color:#ff8888;"></p><p style="font-size:12px;">Test : GIDEN123</p>
+</div>
+
+<div id="panelAdmin" class="boite cache" style="border-color:#ff4444; text-align:center;">
+<h2>👑 PANNEAU ADMIN - IF</h2>
+<p>Colle tes liens Mediafire ici, ça change tout seul !</p>
+<label>🔗 Lien eFootball :</label><br>
+<input type="text" id="lien-efootball" placeholder="Colle lien Mediafire eFootball"><br>
+<label>🔗 Lien GTA V :</label><br>
+<input type="text" id="lien-gta" placeholder="Colle lien Mediafire GTA"><br>
+<label>🔗 Lien FIFA :</label><br>
+<input type="text" id="lien-fifa" placeholder="Colle lien Mediafire FIFA"><br>
+<button onclick="sauverLiens()" style="background:#00ff00; color:black; border:none; padding:14px; border-radius:10px; font-weight:900; width:92%; max-width:300px;">💾 SAUVEGARDER LES LIENS</button>
+<p id="msgAdmin" style="color:#00ffff;"></p>
+<button onclick="fermerAdmin()" style="background:black; color:white; border:1px solid white; padding:12px; border-radius:10px; width:92%; max-width:300px;">🚪 FERMER</button>
+</div>
+
+<p style="color:#5aa; font-size:12px; padding:20px;">© 2026 IF - INFORMATIQUE PLUS - GIDEN 4A<br>IMAGINE • INNOVATE • INQUIRE</p>
+
+<script>
+// ====================================================
+// 👇👇👇 C'EST ICI QUE TU COLLES TES LIENS ! 👇👇👇
+// Tu remplaces juste ce qui est entre les " "
+// ====================================================
+var MES_LIENS = {
+  efootball: "https://www.mediafire.com/file/TON-LIEN-EFOOTBALL/file",
+  gta: "https://www.mediafire.com/file/TON-LIEN-GTA/file",
+  fifa: "https://www.mediafire.com/file/TON-LIEN-FIFA/file"
+};
+// ====================================================
+// NE TOUCHE PLUS RIEN APRÈS ÇA !
+// ====================================================
+
+var MOT_DE_PASSE = "GIDEN123";
+
+// Si tu as déjà sauvegardé des liens avant, on les reprend
+var sauve = JSON.parse(localStorage.getItem("mes_liens_if") || "null");
+if(sauve) MES_LIENS = sauve;
+
+function appliquerLiens(){
+  document.getElementById("btn-efootball").href = MES_LIENS.efootball;
+  document.getElementById("btn-gta").href = MES_LIENS.gta;
+  document.getElementById("btn-fifa").href = MES_LIENS.fifa;
+  // Si le lien est encore vide, on prévient
+  if(MES_LIENS.efootball.includes("TON-LIEN")) document.getElementById("btn-efootball").innerHTML = "📥 LIEN BIENTÔT DISPONIBLE - eFootball";
+  if(MES_LIENS.gta.includes("TON-LIEN")) document.getElementById("btn-gta").innerHTML = "📥 LIEN BIENTÔT DISPONIBLE - GTA V";
+  if(MES_LIENS.fifa.includes("TON-LIEN")) document.getElementById("btn-fifa").innerHTML = "📥 LIEN BIENTÔT DISPONIBLE - FIFA";
+}
+appliquerLiens();
+
+function ouvrirAdmin(){ document.getElementById("loginAdmin").classList.remove("cache"); window.scrollTo(0, document.body.scrollHeight); }
+function fermerAdmin(){ document.getElementById("panelAdmin").classList.add("cache"); document.getElementById("loginAdmin").classList.add("cache"); }
+function connexionAdmin(){
+  if(document.getElementById("passAdmin").value == MOT_DE_PASSE){
+    document.getElementById("loginAdmin").classList.add("cache");
+    document.getElementById("panelAdmin").classList.remove("cache");
+    document.getElementById("lien-efootball").value = MES_LIENS.efootball.includes("TON-LIEN") ? "" : MES_LIENS.efootball;
+    document.getElementById("lien-gta").value = MES_LIENS.gta.includes("TON-LIEN") ? "" : MES_LIENS.gta;
+    document.getElementById("lien-fifa").value = MES_LIENS.fifa.includes("TON-LIEN") ? "" : MES_LIENS.fifa;
+  } else document.getElementById("msgLogin").innerHTML = "❌ Faux !";
+}
+function sauverLiens(){
+  var e = document.getElementById("lien-efootball").value.trim();
+  var g = document.getElementById("lien-gta").value.trim();
+  var f = document.getElementById("lien-fifa").value.trim();
+  if(e) MES_LIENS.efootball = e;
+  if(g) MES_LIENS.gta = g;
+  if(f) MES_LIENS.fifa = f;
+  localStorage.setItem("mes_liens_if", JSON.stringify(MES_LIENS));
+  appliquerLiens();
+  document.getElementById("msgAdmin").innerHTML = "✅ Liens sauvegardés ! Maintenant les boutons marchent !";
+  alert("✅ C'est fait ! Tes liens sont en place !");
+}
+</script>
+</body>
+</html>
